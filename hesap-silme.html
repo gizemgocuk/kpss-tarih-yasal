@@ -39,7 +39,7 @@
 <li><strong>Yasal bilgiler</strong> bölümünün hemen üstündeki <strong>Hesap silme</strong> kartına dokun.</li>
 <li>Google hesabınla yeniden doğrula ve silmeyi onayla.</li>
 </ol>
-<p>Hesabın ve bulut verilerin hemen silinir; bu cihazdaki verilerin de temizlenir.</p>
+<p>Hesabın ve bulut verilerin hemen silinir; bu cihazdaki test verilerin de temizlenir.</p>
 </div>
 
 <h2>2. E-postayla silme talebi</h2>
@@ -58,7 +58,15 @@
 <li>Firebase Authentication’daki hesabın (Google hesabının adı, e-posta adresi ve hesap kimliği).</li>
 <li>Bulutta saklanan bütün test sonuçların ve yarım kalan testlerin.</li>
 <li>Uygulamadan sildiğinde bu cihazdaki test sonuçların, yanlış soru defterin, favorilerin ve özel testlerin.</li>
-<li>RevenueCat’teki satın alma kaydın (Premium hakkının hesabına bağlandığı kayıt); en geç <strong>30 gün</strong> içinde.</li>
+<li>RevenueCat’teki müşteri kaydın (kullanıcı kimliğin ve varsa satın alma geçmişin); en geç <strong>30 gün</strong> içinde. Bu kayıt, satın alma yapmasan da giriş yaptığında oluşur.</li>
+</ul>
+
+<h2>30 günlük süre nasıl işler?</h2>
+<p>Uygulamadan sildiğinde hesabın ve bulut verilerin silme işlemi sırasında silinir. RevenueCat’teki müşteri kaydını ve aşağıda anlatılan teknik işaret kaydını ise biz elle sileriz:</p>
+<ul>
+<li><strong>Başlangıç:</strong> uygulamadan silmede, silmeyi onayladığın gün; e-postayla silmede, talebinin bize ulaştığı gün.</li>
+<li><strong>Takip:</strong> bekleyen silmeleri düzenli olarak denetler, kaydın gerçekten silindiğini kontrol ederiz. Senin ayrıca bir şey yapman gerekmez.</li>
+<li><strong>Bildirim:</strong> e-postayla yaptığın talebin sonucu sana e-postayla bildirilir. Uygulamadan sildiğinde e-posta adresin de silindiği için ayrıca bildirim gönderemeyiz.</li>
 </ul>
 
 <h2>Neler kalır ve ne kadar süre?</h2>
@@ -66,12 +74,20 @@
 <li>Silme sırasında, eski cihazların silinmiş verileri yeniden yüklemesini önlemek için yalnızca hesap kimliğini içeren ve ad, e-posta ya da test verisi barındırmayan teknik bir işaret kaydı kısa süre tutulur; en geç <strong>30 gün</strong> içinde silinir.</li>
 <li>Google Play’deki sipariş geçmişin Google hesabında kalır; bunu Google yönetir.</li>
 <li>Premium hakkın silinen hesapla birlikte kapanır. Aynı Google hesabıyla yeniden giriş yaptığında yeni ve boş bir hesap açılır; Ömür Boyu satın alımının yeni hesapta geri yüklenebileceği garanti edilmez.</li>
-<li>Google Firebase’in kendi sistem kayıtları ve yedekleri Google’ın saklama sürelerine göre silinir.</li>
-<li>Cihazındaki yerel veriler: uygulamadan silmede temizlenir. E-postayla silmede, uygulamayı kaldırarak ya da Android Ayarlar → Uygulamalar → SınavReisi → Depolama → <em>Verileri temizle</em> ile silebilirsin.</li>
+<li>Google Firebase’in kendi sistem kayıtları ve yedekleri Google’ın saklama sürelerine göre silinir: girişte kaydedilen IP adresleri birkaç hafta tutulur; diğer giriş bilgileri, hesabın silindikten sonra 180 gün içinde etkin ve yedek sistemlerden silinir.</li>
+<li>Google ile giriş bileşeninin cihazında şifreli sakladığı profil bilgisi (e-posta, ad, Google hesap kimliği, fotoğraf bağlantısı, izin listesi): uygulamadan silmede normalde silinir. Silme sırasında uygulama kapanırsa ya da hesabını başka bir cihazdan veya e-postayla sildirirsen cihazda kalabilir; aşağıdaki yolla silebilirsin. Google şifren saklanmaz.</li>
+<li>Cihazındaki test verileri: uygulamadan silmede, silmeyi yaptığın cihazda temizlenir. E-postayla silmede ve diğer cihazlarında, uygulamayı kaldırarak ya da Android Ayarlar → Uygulamalar → SınavReisi → Depolama → <em>Verileri temizle</em> ile silebilirsin.</li>
 </ul>
 
-<h2>Hesabı silmeden yalnızca verileri silmek</h2>
-<p>Uygulamada <strong>İstatistik</strong> ekranındaki <strong>Sıfırla</strong> düğmesi test sonuçlarını sıfırlar; giriş yaptıysan bulut verilerin de sıfırlanır. Bunu e-postayla da isteyebilirsin.</p>
+<h2 id="sifirlama">Hesabı silmeden yalnızca verileri silmek</h2>
+<p>Uygulamada <strong>İstatistik</strong> ekranındaki <strong>Sıfırla</strong> düğmesini kullan (en az bir ünite testi sonucun ya da yarım kalan ünite testin varsa görünür). Bu işlem geri alınamaz.</p>
+<ul>
+<li><strong>Silinir (cihazdan ve buluttan):</strong> ünite testi sonuçların ve yarım kalan ünite testlerin.</li>
+<li><strong>Silinir (yalnızca bu cihazdan; bulutta zaten yoktur):</strong> özel testlerin, karma denemelerin ve bunların sonuçları. Diğer cihazlarındaki özel testler ve karma denemeler kalır.</li>
+<li><strong>Korunur:</strong> hesabın, Premium hakkın, yanlış soru defterin ve favorilerin. Bulutta ayrıca yalnızca sıfırlama sayısını ve tarihini tutan teknik bir kayıt kalır.</li>
+</ul>
+<p><strong>Buluttan ne zaman silinir?</strong> Cihazdaki veriler hemen silinir. Buluttaki kayıtlar, uygulama internete bağlanıp bir sonraki eşitlemeyi tamamladığında silinir. Çevrimdışıysan ya da eşitleme bitmeden çıkış yaparsan silme, aynı cihazda aynı hesapla yeniden bağlandığında tamamlanır. Eşitleme bitmeden uygulamayı kaldırır ya da verilerini temizlersen buluttaki kayıtlar kalır; yeniden giriş yapıp tekrar sıfırlayabilirsin. Hesabının açık olduğu diğer cihazlardaki ünite testi kayıtları da o cihazların bir sonraki eşitlemesinde silinir.</p>
+<p>Yanlış soru defterindeki ve favorilerindeki soruları, Premium kullanıyorsan ilgili listeden tek tek kaldırabilirsin. Bütün yerel verileri silmek için uygulamayı kaldırabilir ya da verilerini temizleyebilirsin. Hesabını silmeden bulut verilerinin silinmesini hesabının e-posta adresinden bize yazarak da isteyebilirsin.</p>
 </article>
 </main>
 <footer class="site-footer">

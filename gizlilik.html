@@ -21,7 +21,7 @@
 <div class="wrap">
 <p class="eyebrow">SınavReisi: KPSS Tarih · Yasal bilgiler</p>
 <h1>Gizlilik politikası</h1>
-<p class="meta">Son güncelleme: 26 Aralık 2026 · Yürürlük tarihi: <span id="yururluk">26 Aralık 2026</span></p>
+<p class="meta">Son güncelleme: 29 Aralık 2026 · Yürürlük tarihi: <span id="yururluk">29 Aralık 2026</span></p>
 </div>
 </section>
 <main id="icerik" class="wrap">
@@ -34,8 +34,9 @@
 <h2>2. Google ile giriş yaptığında işlenen veriler</h2>
 <ul>
 <li><strong>Hesap bilgileri:</strong> Google hesabının adı, e-posta adresi, Google hesap kimliği ve (Google’ın paylaştığı) profil fotoğrafı bağlantısı; Firebase’in verdiği kullanıcı kimliği. Profil fotoğrafını uygulamada kullanmıyoruz.</li>
+<li><strong>Giriş güvenliği ve teknik bilgiler:</strong> giriş yaparken ve oturumun yenilenirken Firebase Authentication, güvenliği sağlamak ve kötüye kullanımı önlemek için IP adresini ve kullanıcı aracısı bilgisini (isteği gönderen yazılıma ve platforma ait bilgi) kaydeder. Firebase bileşenleri ayrıca Android sürümü, cihaz markası ve modeli, uygulamanın hangi mağazadan kurulduğu ve kullanılan Firebase bileşenlerinin sürümleri gibi teknik bilgileri toplayabilir; Google bu bilgileri hizmetlerini sürdürmek ve geliştirmek için kullanır ve bir kullanıcı ya da cihaz kimliğiyle ilişkilendirmediğini belirtir.</li>
 <li><strong>Bulut yedeği:</strong> çözdüğün testlerin sonuçları (doğru/yanlış/boş sayıları, verdiğin cevaplar, süre, tarih), yarım kalan testler ve sıfırlama bilgisi.</li>
-<li><strong>Yalnızca cihazda kalanlar:</strong> yanlış soru defteri, favoriler, özel testler ve karma denemeler buluta gönderilmez.</li>
+<li><strong>Yalnızca cihazda kalanlar:</strong> yanlış soru defteri, favoriler, özel testler ve karma denemeler buluta gönderilmez. Uygulama verilerinin Android yedeklemesi ve yeni telefona aktarımı kapalıdır; bu kayıtlar telefon değiştirdiğinde ya da uygulamayı kaldırdığında genellikle geri gelmez (bazı üreticilerin aktarım araçları farklı davranabilir).</li>
 <li><strong>Uygulama doğrulaması:</strong> bulut yedeğini kötüye kullanıma karşı korumak için Firebase App Check ve Google Play Integrity kullanılır: uygulama, bulut yedeğine gönderdiği isteklere orijinal sürümden geldiğini gösteren bir doğrulama jetonu ekler. Bu jetonu almak için uygulamanın ve cihazın bütünlüğüne ilişkin bilgiler Google’a gönderilir.</li>
 </ul>
 
@@ -51,7 +52,12 @@
 
 <h2>4. Premium ve satın almalar</h2>
 <p>Premium satın alma ve geri yükleme yalnızca Google hesabınla giriş yaptığında yapılabilir. Ödeme <strong>Google Play Faturalandırma</strong> üzerinden alınır; kart ve ödeme bilgilerini Google işler, bize ya da RevenueCat’e ulaşmaz.</p>
-<p>Satın almaları doğrulamak ve Premium hakkını hesabına bağlamak için <strong>RevenueCat, Inc.</strong> (ABD) hizmetini kullanırız. RevenueCat’e giden veriler: Firebase kullanıcı kimliğin (müşteri kimliği olarak), satın aldığın ürün, satın alma ve yenileme tarihleri, Google Play işlem bilgileri, ülke ve para birimi, uygulama ve cihaz sürümü, IP adresi. Reklam kimliği ve benzeri cihaz tanımlayıcıları RevenueCat’e gönderilmez.</p>
+<p>Satın almaları doğrulamak ve Premium hakkını hesabına bağlamak için <strong>RevenueCat, Inc.</strong> (ABD) hizmetini kullanırız. Uygulamayı hiç giriş yapmadan kullanırsan RevenueCat’e veri gönderilmez.</p>
+<ul>
+<li><strong>Giriş yaptığında (satın alma yapmasan da):</strong> Premium hakkın olup olmadığını öğrenmek için Firebase kullanıcı kimliğin (müşteri kimliği olarak), uygulama ve cihaz sürümün gönderilir ve adına bir müşteri kaydı oluşur. Bağlantı sırasında IP adresin de RevenueCat’e ulaşır; RevenueCat bundan ülkeyi belirler ve IP adresini saklamadığını belirtir.</li>
+<li><strong>Satın alma ya da geri yükleme yaptığında ek olarak:</strong> ürün, satın alma ve yenileme tarihleri, Google Play işlem bilgileri, ülke ve para birimi. Google Play hesabında bu uygulamaya ait, henüz işlenmemiş bir satın alma varsa giriş yaptığında o da iletilebilir.</li>
+<li><strong>Gönderilmeyenler:</strong> adın, e-posta adresin, test sonuçların, kart bilgilerin, reklam kimliğin ve benzeri cihaz tanımlayıcıları.</li>
+</ul>
 
 <h2>5. Toplamadığımız veriler</h2>
 <p>Konum (GPS), rehber, fotoğraf, mikrofon ve kart bilgisi toplamıyoruz. Uygulamada kendi analiz ya da izleme aracımız yoktur.</p>
@@ -59,7 +65,7 @@
 <h2>6. Amaç ve hukuki sebep</h2>
 <ul>
 <li><strong>Hesap, giriş, bulut yedeği ve eşitleme; Premium hakkının doğrulanması:</strong> hizmetin (sözleşmenin) kurulması ve ifası (6698 sayılı KVKK m.5/2-c).</li>
-<li><strong>Uygulama doğrulaması (App Check) ve güvenlik:</strong> hizmetin ve verilerinin güvenliğini sağlamaya yönelik meşru menfaat (KVKK m.5/2-f).</li>
+<li><strong>Giriş güvenliği (IP adresi ve teknik bilgiler), uygulama doğrulaması (App Check):</strong> hizmetin ve verilerinin güvenliğini sağlamaya yönelik meşru menfaat (KVKK m.5/2-f).</li>
 <li><strong>Reklam gösterimi ve ölçümü:</strong> onay gereken bölgelerde açık rızan; diğer durumlarda ücretsiz sürümün sürdürülmesine yönelik meşru menfaat (KVKK m.5/2-f).</li>
 </ul>
 <p>Verilerini satmayız; kendi pazarlamamız ya da profilleme için kullanmayız.</p>
@@ -73,10 +79,12 @@
 
 <h2>8. Saklama süresi</h2>
 <ul>
-<li>Hesap ve bulut verileri, hesabını silene kadar saklanır.</li>
-<li>Hesabını sildiğinde hesabın ve bulut verilerin hemen silinir; yalnızca ad, e-posta ya da test verisi içermeyen teknik bir işaret kaydı en geç 30 gün tutulur. RevenueCat’teki satın alma kaydın da en geç 30 gün içinde silinir. Ayrıntı: <a href="hesap-silme.html">Hesap ve veri silme</a>.</li>
+<li>Hesap ve bulut verileri, hesabını silene kadar saklanır. Test sonuçlarını ve yarım kalan testlerini hesabını silmeden de sıfırlayabilirsin; nelerin silindiği ve buluttan ne zaman silindiği: <a href="hesap-silme.html#sifirlama">Hesabı silmeden yalnızca verileri silmek</a>.</li>
+<li>Hesabını sildiğinde hesabın ve bulut verilerin hemen silinir; yalnızca ad, e-posta ya da test verisi içermeyen teknik bir işaret kaydı en geç 30 gün tutulur. RevenueCat’teki müşteri kaydın da (varsa satın alma geçmişinle birlikte) en geç 30 gün içinde silinir. Bu iki kaydı biz elle sileriz; süre, hesabını uygulamadan sildiğin gün ya da e-postayla talebinin bize ulaştığı gün başlar. Ayrıntı: <a href="hesap-silme.html">Hesap ve veri silme</a>.</li>
+<li>Firebase Authentication, giriş sırasında kaydettiği IP adreslerini birkaç hafta saklar; hesabın silindikten sonra kalan giriş bilgileri Google’ın etkin ve yedek sistemlerinden 180 gün içinde silinir.</li>
 <li>Google Play’deki sipariş geçmişi ile AdMob’un işlediği veriler Google’ın saklama sürelerine tabidir.</li>
 <li>Cihazındaki veriler, uygulamayı kaldırana ya da verilerini temizleyene kadar cihazında kalır. Çıkış yapmak cihazdaki verileri silmez ama başka hesaplara ve misafire gösterilmez.</li>
+<li>Google ile giriş bileşeni; giriş yaptığın hesabın e-postasını, adını, Google hesap kimliğini, profil fotoğrafı bağlantısını ve verdiğin izinlerin listesini cihazında şifreli olarak saklar. Bu kayıt çıkış yapınca silinmez. Hesabını uygulamadan sildiğinde silinir; silme sırasında uygulamanın kapanması gibi bazı durumlarda ya da hesabını başka bir cihazdan veya e-postayla sildirdiğinde kalabilir. Google şifren hiçbir zaman saklanmaz. Uygulamayı kaldırarak ya da verilerini temizleyerek bu kaydı silebilirsin.</li>
 </ul>
 
 <h2>9. Hakların</h2>
